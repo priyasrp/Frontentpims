@@ -16,8 +16,21 @@ class _MyBookingState extends State<MyBooking> {
   String dropdownvalue1 = 'Thoothukudi';
   var items1 =  ['Thoothukudi','Chenni'];
 
-  String dropdownvalue2 = 'Pajayathu';
-  var items2 =  ['Pajayathu','1'];
+  String dropdownvalue2 = 'Alwarthirunagari';
+  var items2 =  [
+    'Alwarthirunagari',
+    'Karungulam',
+    'Kayathar',
+    'Kovilpatti',
+    'Kovilpatti',
+    'Pudur',
+    'Sattankulam',
+    'Srivaikundam',
+    'Thoothukudi',
+    'Tiruchendur',
+    'Udangudi',
+    'Vilathikulam',
+  ];
 
   int selectedIndex = -1;
   int selectedItemIndex = -1;
@@ -25,6 +38,8 @@ class _MyBookingState extends State<MyBooking> {
   TextEditingController nameController = TextEditingController();
   TextEditingController issueController = TextEditingController();
   TextEditingController addressController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+  TextEditingController phoneController = TextEditingController();
 
 
   Future<void> _saveComplaint() async {
@@ -37,6 +52,8 @@ class _MyBookingState extends State<MyBooking> {
           'type': 'complaint',
           'name': nameController.text,
           'issue': issueController.text,
+          'phone': phoneController.text,
+          'email': emailController.text,
           'location_ward': dropdownvalue1,
           'location_address': dropdownvalue2,
           'description': issueController.text,
@@ -266,6 +283,131 @@ class _MyBookingState extends State<MyBooking> {
                         ),
                         SizedBox(height: 8,),
 
+                        Text('Phone',
+                          textAlign: TextAlign.start,
+                          style: TextStyle(
+                              color: Color(0xff333333),
+                              fontSize: 15,
+                              fontFamily: 'Poppins',
+                              fontWeight: FontWeight.w500
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 10,bottom: 8),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                  width: 1,
+                                  color: Color(0xffdbdbdb)
+                              ),
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(10.0), // Optional: Add border radius
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 15.0,left: 15),
+                              child: TextFormField(keyboardType: TextInputType.number,
+                                controller: phoneController,
+                                decoration: const InputDecoration(
+                                    hintText: 'Enter Your Number ',
+
+                                    suffixStyle: TextStyle(
+                                      color: Color(0xff848484),
+                                      fontSize: 13,
+                                      fontFamily: 'Poppins',
+                                      fontWeight: FontWeight.w400,
+                                      decoration: TextDecoration.none,
+                                    ),
+
+                                    hintStyle: TextStyle(
+                                      color: Color(0xff848484),
+                                      fontSize: 13,
+                                      fontFamily: 'Poppins',
+                                      fontWeight: FontWeight.w400,
+                                      decoration: TextDecoration.none,
+                                    ),
+                                    enabledBorder: UnderlineInputBorder(
+                                      borderSide: BorderSide(
+                                        color: Colors.transparent, // Remove the border
+                                      ),
+                                    ),
+                                    focusedBorder: UnderlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: Colors.transparent,
+                                        ))
+                                ),
+
+                                validator: (value) {
+                                  return null;
+                                },
+
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 8,),
+
+                        Text('Email',
+                          textAlign: TextAlign.start,
+                          style: TextStyle(
+                              color: Color(0xff333333),
+                              fontSize: 15,
+                              fontFamily: 'Poppins',
+                              fontWeight: FontWeight.w500
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 10,bottom: 8),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                  width: 1,
+                                  color: Color(0xffdbdbdb)
+                              ),
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(10.0), // Optional: Add border radius
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 15.0,left: 15),
+                              child: TextFormField(
+                                controller: emailController,
+                                decoration: const InputDecoration(
+                                    hintText: 'Enter Your Email ',
+
+                                    suffixStyle: TextStyle(
+                                      color: Color(0xff848484),
+                                      fontSize: 13,
+                                      fontFamily: 'Poppins',
+                                      fontWeight: FontWeight.w400,
+                                      decoration: TextDecoration.none,
+                                    ),
+
+                                    hintStyle: TextStyle(
+                                      color: Color(0xff848484),
+                                      fontSize: 13,
+                                      fontFamily: 'Poppins',
+                                      fontWeight: FontWeight.w400,
+                                      decoration: TextDecoration.none,
+                                    ),
+                                    enabledBorder: UnderlineInputBorder(
+                                      borderSide: BorderSide(
+                                        color: Colors.transparent, // Remove the border
+                                      ),
+                                    ),
+                                    focusedBorder: UnderlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: Colors.transparent,
+                                        ))
+                                ),
+
+                                validator: (value) {
+                                  return null;
+                                },
+
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 8,),
 
                         Text('District',
                           textAlign: TextAlign.start,
@@ -348,6 +490,7 @@ class _MyBookingState extends State<MyBooking> {
                               padding: const EdgeInsets.only(left: 8.0,right: 8.0),
                               child: DropdownButtonHideUnderline(
                                 child: DropdownButton(
+                                  menuMaxHeight: 250,
                                   borderRadius: BorderRadius.circular(8),
                                   elevation: 1,
                                   dropdownColor:Colors.white,

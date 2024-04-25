@@ -237,15 +237,23 @@ class _ProfileState extends State<Profile> {
                   fontFamily: 'Poppins',
                 ),
               ),
-              Text(
-                '+91 9876543210',
-                style: TextStyle(
-                  fontSize: 11.0,
-                  color: Color(0xff929293),
-                  fontWeight: FontWeight.w500,
-                  fontFamily: 'Poppins',
-                ),
-              ),
+              // Text(
+              //   '+91 9876543210',
+              //   style: TextStyle(
+              //     fontSize: 11.0,
+              //     color: Color(0xff929293),
+              //     fontWeight: FontWeight.w500,
+              //     fontFamily: 'Poppins',
+              //   ),
+              // ),    // Text(
+              //   '+91 9876543210',
+              //   style: TextStyle(
+              //     fontSize: 11.0,
+              //     color: Color(0xff929293),
+              //     fontWeight: FontWeight.w500,
+              //     fontFamily: 'Poppins',
+              //   ),
+              // ),
               SizedBox(height: 10,),
             ],
           ),
